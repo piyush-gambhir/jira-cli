@@ -59,7 +59,7 @@ func newIssueTransitionsCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "-> STATUS"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					t := item.(client.Transition)
 					return []string{t.ID, t.Name, statusName(t.To)}
 				},

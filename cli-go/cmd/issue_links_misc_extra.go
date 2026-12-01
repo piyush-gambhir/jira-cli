@@ -25,7 +25,7 @@ func linksMiscConfirm(yes bool, label string) bool {
 func remoteLinkTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "TITLE", "URL"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(client.RemoteLink)
 			return []string{fmt.Sprintf("%d", r.ID), dash(r.Object.Title), dash(r.Object.URL)}
 		},
@@ -195,7 +195,7 @@ func newIssuePropertyListCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"PROPERTY KEY"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					return []string{item.(string)}
 				},
 			}
@@ -217,7 +217,7 @@ func newIssuePropertyGetCmd() *cobra.Command {
 			row := issuePropertyRow{Key: args[1], Value: value}
 			def := &output.TableDef{
 				Headers: []string{"PROPERTY KEY", "VALUE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(issuePropertyRow)
 					return []string{r.Key, truncate(string(r.Value), 80)}
 				},

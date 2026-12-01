@@ -52,7 +52,7 @@ func newIssueCommentsCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"ID", "AUTHOR", "CREATED", "BODY"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					c := item.(client.Comment)
 					return []string{c.ID, userName(c.Author), c.Created, truncate(adf.ExtractText(c.Body), 60)}
 				},
@@ -122,7 +122,7 @@ func newIssueWorklogsCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"ID", "AUTHOR", "TIME", "STARTED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					w := item.(client.Worklog)
 					return []string{w.ID, userName(w.Author), dash(w.TimeSpent), dash(w.Started)}
 				},

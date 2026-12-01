@@ -37,7 +37,7 @@ Examples:
 func jqlFieldTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"VALUE", "DISPLAY NAME", "OPERATORS", "TYPES"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			f := item.(client.JQLFieldRef)
 			return []string{
 				f.Value,
@@ -52,7 +52,7 @@ func jqlFieldTable() *output.TableDef {
 func jqlSuggestionTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"VALUE", "DISPLAY NAME"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			s := item.(client.JQLSuggestion)
 			return []string{s.Value, dash(s.DisplayName)}
 		},
@@ -137,7 +137,7 @@ Examples:
 			}
 			def := &output.TableDef{
 				Headers: []string{"QUERY", "VALID", "ERRORS"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					p := item.(client.JQLParsedError)
 					valid := "yes"
 					if len(p.Errors) > 0 {

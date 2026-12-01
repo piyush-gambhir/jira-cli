@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"math/rand"
 	"net/http"
 	"net/url"
@@ -135,9 +136,7 @@ func (c *Client) doJSONHeader(method, path string, query url.Values, body, out a
 		if bodyBytes != nil {
 			req.Header.Set("Content-Type", "application/json")
 		}
-		for k, v := range header {
-			req.Header[k] = v
-		}
+		maps.Copy(req.Header, header)
 		return req, nil
 	}, retryable)
 	if err != nil {

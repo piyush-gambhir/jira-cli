@@ -44,7 +44,7 @@ Examples:
 func releaseTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "STATUS", "RELEASE DATE", "START DATE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			v := item.(client.Version)
 			return []string{v.ID, dash(v.Name), releaseStatus(v), dash(v.ReleaseDate), dash(v.StartDate)}
 		},
@@ -317,7 +317,7 @@ type releaseCounts struct {
 func releaseCountTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"FIX", "AFFECTS", "CUSTOM-FIELD", "UNRESOLVED"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			c := item.(releaseCounts)
 			return []string{
 				strconv.Itoa(c.FixIssues),

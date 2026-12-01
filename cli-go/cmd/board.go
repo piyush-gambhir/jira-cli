@@ -24,7 +24,7 @@ func newBoardCmd() *cobra.Command {
 func boardTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "TYPE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			b := item.(client.Board)
 			return []string{strconv.Itoa(b.ID), b.Name, dash(b.Type)}
 		},

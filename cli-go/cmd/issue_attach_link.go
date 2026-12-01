@@ -15,7 +15,7 @@ import (
 func attachmentTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "FILENAME", "SIZE", "MIME", "AUTHOR"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			a := item.(client.Attachment)
 			return []string{string(a.ID), a.Filename, fmt.Sprintf("%d", a.Size), dash(a.MimeType), userName(a.Author)}
 		},
@@ -132,7 +132,7 @@ func newIssueLinkTypesCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "OUTWARD", "INWARD"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					t := item.(client.LinkType)
 					return []string{t.ID, t.Name, t.Outward, t.Inward}
 				},

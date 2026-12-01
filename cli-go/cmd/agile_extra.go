@@ -14,7 +14,7 @@ import (
 func boardEpicTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "KEY", "NAME", "DONE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			e := item.(client.BoardEpic)
 			return []string{strconv.Itoa(e.ID), dash(e.Key), dash(e.Name), fmt.Sprintf("%v", e.Done)}
 		},

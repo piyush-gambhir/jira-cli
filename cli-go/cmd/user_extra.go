@@ -12,7 +12,7 @@ import (
 func userGroupTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"NAME", "GROUP ID"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			g := item.(client.Group)
 			return []string{dash(g.Name), dash(g.GroupID)}
 		},

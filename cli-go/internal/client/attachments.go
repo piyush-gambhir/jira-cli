@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -117,10 +118,8 @@ func (c *Client) sitePath(raw string) (string, error) {
 	if (u.Scheme != "" || u.Host != "") && origin(u) != origin(base) {
 		return "", fmt.Errorf("URL %q is not on the configured site %s (set --site to Jira's base URL)", raw, c.auth.BaseURL())
 	}
-	for _, seg := range strings.FieldsFunc(u.Path, func(r rune) bool { return r == '/' || r == '\\' }) {
-		if seg == ".." {
-			return "", fmt.Errorf("URL %q contains a \"..\" path segment", raw)
-		}
+	if slices.Contains(strings.FieldsFunc(u.Path, func(r rune) bool { return r == '/' || r == '\\' }), "..") {
+		return "", fmt.Errorf("URL %q contains a \"..\" path segment", raw)
 	}
 	p := u.EscapedPath()
 	if !strings.HasPrefix(p, base.EscapedPath()+"/") {

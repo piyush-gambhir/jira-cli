@@ -87,8 +87,8 @@ func (c *Client) ResolveUser(ref string) (string, error) {
 		}
 		return c.UserID(*me), nil
 	}
-	if strings.HasPrefix(ref, "id:") {
-		return strings.TrimPrefix(ref, "id:"), nil
+	if after, ok := strings.CutPrefix(ref, "id:"); ok {
+		return after, nil
 	}
 	users, err := c.SearchUsers(ref, 50)
 	if err != nil {

@@ -42,7 +42,7 @@ hold a given set of permissions.`,
 func permissionHaveTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"KEY", "NAME", "HAVE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			p := item.(client.Permission)
 			return []string{p.Key, dash(p.Name), permissionYesNo(p.HavePermission)}
 		},
@@ -52,7 +52,7 @@ func permissionHaveTable() *output.TableDef {
 func permissionListTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"KEY", "TYPE", "NAME"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			p := item.(client.Permission)
 			return []string{p.Key, dash(p.Type), dash(p.Name)}
 		},
@@ -135,7 +135,7 @@ Examples:
 			sort.Strings(ids)
 			def := &output.TableDef{
 				Headers: []string{"PROJECT_ID"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					return []string{item.(string)}
 				},
 			}

@@ -24,7 +24,7 @@ func newSprintCmd() *cobra.Command {
 func sprintTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "STATE", "START", "END", "GOAL"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			s := item.(client.Sprint)
 			return []string{strconv.Itoa(s.ID), s.Name, dash(s.State), dash(s.StartDate), dash(s.EndDate), truncate(s.Goal, 30)}
 		},

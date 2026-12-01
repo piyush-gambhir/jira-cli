@@ -35,7 +35,7 @@ site-admin permission.`,
 func groupTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"NAME", "GROUP ID"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			g := item.(client.Group)
 			return []string{dash(g.Name), dash(g.GroupID)}
 		},
@@ -45,7 +45,7 @@ func groupTable() *output.TableDef {
 func groupMemberTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "EMAIL", "ACTIVE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			u := item.(client.User)
 			active := "no"
 			if u.Active {
