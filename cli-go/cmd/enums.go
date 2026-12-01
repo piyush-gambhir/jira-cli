@@ -23,7 +23,7 @@ func newIssueTypeCmd() *cobra.Command {
 func issueTypeTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "SUBTASK", "DESCRIPTION"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			t := item.(client.IssueType)
 			sub := "no"
 			if t.Subtask {
@@ -98,7 +98,7 @@ func newPriorityCmd() *cobra.Command {
 func priorityTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "DEFAULT", "DESCRIPTION"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			p := item.(client.Priority)
 			def := "no"
 			if p.IsDefault {
@@ -156,7 +156,7 @@ func newResolutionCmd() *cobra.Command {
 func resolutionTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "DESCRIPTION"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(client.Resolution)
 			return []string{r.ID, r.Name, dash(truncate(r.Description, 60))}
 		},
@@ -213,7 +213,7 @@ type labelRow struct {
 func labelTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"LABEL"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			l := item.(labelRow)
 			return []string{l.Label}
 		},

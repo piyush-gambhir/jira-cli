@@ -41,7 +41,7 @@ manage:jira-project scope — choose the "admin" or "all" scope preset at login)
 func projectTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"KEY", "NAME", "TYPE", "LEAD"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			p := item.(client.Project)
 			return []string{p.Key, p.Name, dash(p.ProjectTypeKey), userName(p.Lead)}
 		},

@@ -76,7 +76,7 @@ Examples:
 func issueListTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"KEY", "TYPE", "STATUS", "PRIORITY", "ASSIGNEE", "SUMMARY"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			i := item.(client.Issue)
 			f := i.Fields
 			return []string{

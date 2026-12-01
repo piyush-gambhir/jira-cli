@@ -40,7 +40,7 @@ func newAuthListCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"CURRENT", "NAME", "AUTH TYPE", "SITE", "ACCOUNT"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					s := item.(profileSummary)
 					cur := ""
 					if s.Current {

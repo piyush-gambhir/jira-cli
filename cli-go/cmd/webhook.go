@@ -43,7 +43,7 @@ Examples:
 func webhookTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "EVENTS", "JQL", "EXPIRES"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			w := item.(client.Webhook)
 			return []string{
 				strconv.Itoa(w.ID),
@@ -135,7 +135,7 @@ Examples:
 func webhookResultTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"CREATED ID", "ERRORS"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(client.WebhookRegistrationResult)
 			id := "-"
 			if r.CreatedWebhookID != 0 {

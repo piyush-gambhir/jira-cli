@@ -24,7 +24,7 @@ func statusCategoryName(s client.Status) string {
 func statusTableDef() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "CATEGORY"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			s := item.(client.Status)
 			return []string{dash(s.ID), dash(s.Name), statusCategoryName(s)}
 		},
@@ -97,7 +97,7 @@ func newServerInfoCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"BASE URL", "VERSION", "DEPLOYMENT", "BUILD", "SERVER TIME"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(serverInfoResult)
 					return []string{
 						dash(r.BaseURL),
@@ -150,7 +150,7 @@ func newAuthCurrentCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"NAME", "SITE", "AUTH TYPE", "ACCOUNT"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(authCurrentResult)
 					return []string{dash(r.Name), dash(r.Site), dash(r.AuthType), dash(r.Account)}
 				},

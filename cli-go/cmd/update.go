@@ -212,8 +212,7 @@ func runUpdate(cmd *cobra.Command, yes bool) error {
 		fmt.Fprintf(cmd.ErrOrStderr(), "Downloading %s ...\n", in.AssetName())
 	}
 	if err := in.Install(cmd.Context(), latest, exe); err != nil {
-		var nw *update.NotWritableError
-		if errors.As(err, &nw) {
+		if _, ok := errors.AsType[*update.NotWritableError](err); ok {
 			return fmt.Errorf("cannot replace %s: %w. The current binary was left unchanged. %s", exe, err, notWritableHint())
 		}
 		return fmt.Errorf("update failed: %w", err)

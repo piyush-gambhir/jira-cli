@@ -33,7 +33,7 @@ Create/update/delete require project-admin permission for the component's projec
 func componentTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "LEAD", "ASSIGNEE TYPE", "PROJECT"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			c := item.(client.Component)
 			return []string{
 				dash(c.ID),

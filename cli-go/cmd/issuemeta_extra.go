@@ -58,7 +58,7 @@ func issueMetaAllowedNames(vals []any) []string {
 func issueMetaTypeTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "SUBTASK"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			t := item.(client.IssueType)
 			return []string{t.ID, t.Name, strconv.FormatBool(t.Subtask)}
 		},
@@ -68,7 +68,7 @@ func issueMetaTypeTable() *output.TableDef {
 func issueMetaFieldTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"FIELD", "NAME", "REQUIRED", "TYPE", "ALLOWED"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(issueMetaFieldRow)
 			return []string{
 				r.FieldID,
@@ -84,7 +84,7 @@ func issueMetaFieldTable() *output.TableDef {
 func issueMetaEditTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"FIELD", "NAME", "REQUIRED", "OPERATIONS"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(issueMetaFieldRow)
 			return []string{
 				r.FieldID,
@@ -200,7 +200,7 @@ func newIssueChangelogCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"CREATED", "AUTHOR", "FIELD", "FROM -> TO"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(issueMetaChangeRow)
 					return []string{
 						dash(r.Created),

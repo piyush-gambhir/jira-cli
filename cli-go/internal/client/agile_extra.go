@@ -10,7 +10,7 @@ type BoardEpic struct {
 	Done  bool   `json:"done"`
 	Color struct {
 		Key string `json:"key,omitempty"`
-	} `json:"color,omitempty"`
+	} `json:"color"`
 }
 
 func (c *Client) BoardCreate(body map[string]any) (*Board, error) {

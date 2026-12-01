@@ -43,7 +43,7 @@ Examples:
 func filterTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "FAV", "OWNER", "JQL"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			f := item.(client.Filter)
 			return []string{
 				dash(f.ID),

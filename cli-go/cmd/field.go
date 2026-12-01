@@ -42,7 +42,7 @@ func newFieldListCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "CUSTOM", "JQL CLAUSES"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					f := item.(client.Field)
 					return []string{f.ID, f.Name, fmt.Sprintf("%v", f.Custom), truncate(strings.Join(f.ClauseNames, ", "), 40)}
 				},

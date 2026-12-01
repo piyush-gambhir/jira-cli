@@ -37,7 +37,7 @@ func newStatusCmd() *cobra.Command {
 
 			def := &output.TableDef{
 				Headers: []string{"SITE", "VERSION", "DEPLOYMENT", "AUTHENTICATED", "USER"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(statusResult)
 					ver, dep := "-", "-"
 					if r.ServerInfo != nil {

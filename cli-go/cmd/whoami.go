@@ -22,7 +22,7 @@ func newWhoamiCmd() *cobra.Command {
 			info("Authenticated via %s", jiraClient.AuthDescription())
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "EMAIL", "ACTIVE", "TIMEZONE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					u := item.(*client.User)
 					return []string{userID(*u), u.DisplayName, dash(u.EmailAddress), fmt.Sprintf("%v", u.Active), dash(u.TimeZone)}
 				},

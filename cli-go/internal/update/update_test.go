@@ -46,7 +46,7 @@ func TestLatestIsCachedForADayAndForceBypassesTheCache(t *testing.T) {
 	c := &clock{time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)}
 	ch := newChecker(t, srv, c)
 
-	for i := 0; i < 2; i++ {
+	for range 2 {
 		got, err := ch.Latest(context.Background(), false)
 		if err != nil || got != "0.1.11" {
 			t.Fatalf("Latest = %q, %v; want 0.1.11", got, err)
@@ -67,7 +67,7 @@ func TestLatestIsCachedForADayAndForceBypassesTheCache(t *testing.T) {
 func TestFailedCheckIsCachedToo(t *testing.T) {
 	srv, hits := releaseServer(t, "", http.StatusInternalServerError)
 	ch := newChecker(t, srv, &clock{time.Now()})
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		if _, err := ch.Latest(context.Background(), false); err == nil {
 			t.Fatal("want an error from a failing release API")
 		}

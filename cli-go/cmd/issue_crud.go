@@ -297,7 +297,7 @@ func newIssueDeleteCmd() *cobra.Command {
 func issueKeyTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"KEY", "ID", "URL"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			i := item.(*client.Issue)
 			return []string{i.Key, i.ID, i.Self}
 		},

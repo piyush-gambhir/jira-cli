@@ -21,7 +21,7 @@ type projectStatusRow struct {
 func projectStatusTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ISSUETYPE", "STATUS", "CATEGORY"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			r := item.(projectStatusRow)
 			return []string{r.IssueType, r.Status, dash(r.StatusCategory)}
 		},
@@ -125,7 +125,7 @@ func newProjectRolesCmd() *cobra.Command {
 			sort.Slice(refs, func(i, j int) bool { return refs[i].Role < refs[j].Role })
 			def := &output.TableDef{
 				Headers: []string{"ROLE", "URL"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					r := item.(projectRoleRef)
 					return []string{r.Role, r.URL}
 				},
@@ -147,7 +147,7 @@ func newProjectRoleCmd() *cobra.Command {
 			}
 			def := &output.TableDef{
 				Headers: []string{"NAME", "TYPE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					a := item.(client.ProjectRoleActor)
 					name := a.DisplayName
 					if name == "" {
@@ -164,7 +164,7 @@ func newProjectRoleCmd() *cobra.Command {
 func projectCategoryTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "DESCRIPTION"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			c := item.(client.ProjectCategory)
 			return []string{c.ID, c.Name, dash(c.Description)}
 		},

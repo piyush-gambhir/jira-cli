@@ -23,7 +23,7 @@ func newUserCmd() *cobra.Command {
 func userTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "EMAIL", "ACTIVE"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			u := item.(client.User)
 			return []string{userID(u), u.DisplayName, dash(u.EmailAddress), fmt.Sprintf("%v", u.Active)}
 		},

@@ -79,7 +79,7 @@ func newIssueWatchersCmd() *cobra.Command {
 			info("%d watcher(s)", w.WatchCount)
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "ACTIVE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					u := item.(client.User)
 					return []string{userID(u), u.DisplayName, fmt.Sprintf("%v", u.Active)}
 				},
@@ -137,7 +137,7 @@ func newIssueVotesCmd() *cobra.Command {
 			info("%d vote(s)", v.Votes)
 			def := &output.TableDef{
 				Headers: []string{"ID", "NAME", "ACTIVE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					u := item.(client.User)
 					return []string{userID(u), u.DisplayName, fmt.Sprintf("%v", u.Active)}
 				},

@@ -34,7 +34,7 @@ Examples:
 func dashboardTable() *output.TableDef {
 	return &output.TableDef{
 		Headers: []string{"ID", "NAME", "OWNER", "FAV", "POP"},
-		RowFunc: func(item interface{}) []string {
+		RowFunc: func(item any) []string {
 			d := item.(client.Dashboard)
 			fav := "-"
 			if d.IsFavourite {

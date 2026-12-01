@@ -82,8 +82,8 @@ type IssueFields struct {
 var issueFieldKeys = func() map[string]bool {
 	keys := map[string]bool{}
 	t := reflect.TypeFor[IssueFields]()
-	for i := range t.NumField() {
-		if name, _, _ := strings.Cut(t.Field(i).Tag.Get("json"), ","); name != "" && name != "-" {
+	for field := range t.Fields() {
+		if name, _, _ := strings.Cut(field.Tag.Get("json"), ","); name != "" && name != "-" {
 			keys[name] = true
 		}
 	}
@@ -145,7 +145,7 @@ type Issue struct {
 	ID     string      `json:"id,omitempty"`
 	Key    string      `json:"key,omitempty"`
 	Self   string      `json:"self,omitempty"`
-	Fields IssueFields `json:"fields,omitempty"`
+	Fields IssueFields `json:"fields"`
 }
 
 type Transition struct {
