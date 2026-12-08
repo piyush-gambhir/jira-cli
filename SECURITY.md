@@ -21,5 +21,6 @@ public issue. You'll get a reply within a week.
   The `Authorization` header and cookies are dropped if Jira redirects to another origin.
 - `jira update` verifies the SHA-256 checksum of the downloaded release.
 - `jira report-bug` files public GitHub issues. It scrubs tokens, emails, URLs, hosts, IPs, ids, issue
-  keys and quoted text, keeps only command words and flag names, and never includes your site, account
-  or credentials.
+  keys, long numbers, names and quoted text (and the values you typed, if Jira echoes them back), keeps
+  only command words and flag names, and never includes your site, account or credentials. Turn it off
+  with `NO_BUG_REPORTS=1` or `JIRA_NO_BUG_REPORTS=1`.

@@ -171,8 +171,9 @@ JSON object on stderr (`{"error": ..., "status_code": ...}`), including usage er
 - `--no-input` (or `JIRA_NO_INPUT=1`) never prompts; destructive commands then need `--yes`.
 - `issue create` is duplicate-safe for 10 minutes, so retries don't create a second issue.
 - `jira commands resolve -- <args>` says whether a command line would read or write, without running it.
-- `jira report-bug --title "what broke"` files a scrubbed GitHub issue (with the last failed command
-  attached) so agents can report CLI bugs as they hit them.
+- `jira report-bug --title "what broke"` files a scrubbed, public GitHub issue (with the last failed
+  command attached) so agents can report CLI bugs as they hit them. Preview with `--dry-run`; turn it
+  off with `NO_BUG_REPORTS=1` (all CLIs) or `JIRA_NO_BUG_REPORTS=1`.
 - Agent skill: [jira/SKILL.md](jira/SKILL.md). LLM manual: [docs/llms.txt](docs/llms.txt).
 
 ## Documentation

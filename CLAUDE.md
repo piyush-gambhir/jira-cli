@@ -10,7 +10,7 @@ Built for humans and coding agents. This file is the canonical reference.
 - **Env vars:** `JIRA_SITE`, `JIRA_EMAIL`, `JIRA_TOKEN`, `JIRA_USER`, `JIRA_PASSWORD`,
   `JIRA_AUTH_TYPE`, `JIRA_CLOUD_ID`, `JIRA_API_VERSION`, `JIRA_INSECURE`, `JIRA_READ_ONLY`,
   `JIRA_OAUTH_CLIENT_ID`, `JIRA_OAUTH_CLIENT_SECRET`, `JIRA_NO_INPUT`, `JIRA_QUIET`,
-  `JIRA_NO_UPDATE_NOTIFIER` (or `NO_UPDATE_NOTIFIER`)
+  `JIRA_NO_UPDATE_NOTIFIER` (or `NO_UPDATE_NOTIFIER`), `JIRA_NO_BUG_REPORTS` (or `NO_BUG_REPORTS`)
 - **Config priority:** CLI flags > environment variables > config profile
 - **Machine output:** add `-o json` (or `-o yaml`) to any list/get command
 - **Agent safety:** `--read-only` (or `read_only` in the profile) blocks all write commands;
@@ -196,10 +196,13 @@ Auth reference: `docs/CREDENTIALS.md`.
 ## Bug reports from agents
 
 `jira report-bug` (`cmd/report.go`, `internal/report`) files scrubbed GitHub issues labeled
-`agent-report` on piyush-gambhir/jira-cli. `Execute` records every failed command (masked) and panic
-for it; `recordFailure` also strips the user's argument values (project names, JQL, ...) from the
-error text before `report.Scrub` runs. The title flag is `--title` only, because `-t` is the global `--token`. `internal/report` is
-dependency-free and copied verbatim from linear-cli; keep the copies in sync. Never add
+`agent-report` on piyush-gambhir/jira-cli. `Execute` records every failed command (masked, with its
+typed values such as project names and JQL removed from the error via `MaskArgsValues` and
+`Config.Values`) and panic for it. `NO_BUG_REPORTS` or `JIRA_NO_BUG_REPORTS` turns all of it off
+(`report.Disabled`). Reports are public, so scrubbing errs toward removing too much. The title flag is
+`--title` only, because `-t` is the global `--token`. `internal/report` is dependency-free and copied
+verbatim from linear-cli, which holds the reference copy: change it there first and keep the copies
+in sync. Never add
 `atlassian.net` to `reportAllowedHosts`: customer sites are `<company>.atlassian.net`. Triage with
 `gh issue list -R piyush-gambhir/jira-cli --label agent-report`.
 

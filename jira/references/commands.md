@@ -112,7 +112,7 @@ when stderr is not a terminal, `CI` is set, with `--quiet`/`JIRA_QUIET`, or with
 
 ## report-bug (aliases `bug`, `report`)
 
-Report a bug in the CLI itself as a scrubbed GitHub issue on piyush-gambhir/jira-cli. Needs no Jira
+Report a bug in the CLI itself as a scrubbed, public GitHub issue on piyush-gambhir/jira-cli. Needs no Jira
 login and works under `--read-only`. Files through the GitHub CLI (`gh`) when it is signed in (an open
 report with the same title gets a comment instead), else prints a prefilled new-issue link. At most 5
 reports a day.
@@ -126,7 +126,9 @@ reports a day.
 | `--dry-run` | Show the report without filing it |
 
 The last failed command is masked (only command words and flag names) and its error is scrubbed of
-tokens, emails, URLs, hosts, IPs, ids, issue keys and quoted text.
+the values you typed, tokens, emails, URLs, hosts, IPs, ids, long numbers, issue keys, names and
+quoted text. Turn reporting off with `NO_BUG_REPORTS=1` (all CLIs) or `JIRA_NO_BUG_REPORTS=1`:
+nothing is recorded and `report-bug` refuses to file.
 
 ```bash
 jira report-bug --title "issue create ignores --parent" -d "Created a subtask with --parent; it had no parent"

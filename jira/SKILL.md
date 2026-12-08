@@ -118,9 +118,12 @@ jira report-bug --title "<one line: what broke>" -d "<what you ran, expected, an
 ```
 
 Use `--title` (not `-t`, which is `--token`). The last failed command and its error are attached and
-scrubbed automatically (values, ids, emails, hosts, tokens removed); it prints the issue URL. Don't
-report login or permission problems (401/403), your own invalid input or JQL, or Jira outages
-(HTTP 5xx). Keep private data out of the title and description.
+scrubbed automatically (values you typed, ids, names, numbers, emails, hosts, tokens removed); it
+prints the issue URL. Reports are **public**: describe the behavior, never the data. No site, project,
+board, issue or people names, and no issue keys or ids in the title or description. Don't report login
+or permission problems (401/403), your own invalid input or JQL, or Jira outages (HTTP 5xx). If it
+says bug reports are turned off (`NO_BUG_REPORTS` or `JIRA_NO_BUG_REPORTS`), don't report and don't
+work around it.
 
 ## Errors
 

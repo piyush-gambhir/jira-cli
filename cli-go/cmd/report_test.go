@@ -11,6 +11,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/piyush-gambhir/jira-cli/cli-go/internal/report"
 )
 
 var (
@@ -169,19 +171,43 @@ func TestReportBugRejectsTokenShorthandAsTitle(t *testing.T) {
 	}
 }
 
-func TestScrubArgValuesRemovesEchoedNames(t *testing.T) {
+func TestFailureValuesRemovedFromEchoedError(t *testing.T) {
 	args := []string{"issue", "list", "--project=acme-payments", "--status", "deploy-prod", "-o", "json"}
-	msg := `listing issues: project acme-payments not found (status deploy-prod); output json; value`
-	got := scrubArgValues(args, msg)
+	masked, values := maskedCommandLine(args)
+	if masked != "jira issue list --project=<value> --status <value> -o <value>" {
+		t.Errorf("masked = %q", masked)
+	}
+	msg := `listing issues: project acme-payments not found (status deploy-prod)`
+	got := report.ScrubValues(msg, values)
 	for _, leak := range []string{"acme-payments", "deploy-prod"} {
 		if strings.Contains(got, leak) {
-			t.Errorf("scrubArgValues kept %q: %s", leak, got)
+			t.Errorf("typed value %q survived: %s", leak, got)
 		}
 	}
-	if !strings.Contains(got, "listing issues: project <value> not found") || !strings.Contains(got, "output json") {
-		t.Errorf("scrubArgValues mangled the message: %s", got)
+	if !strings.Contains(got, "listing issues: project <value> not found") {
+		t.Errorf("message mangled: %s", got)
 	}
-	if got := scrubArgValues([]string{"issue", "get", "value"}, "issue value not found"); got != "issue <value> not found" {
-		t.Errorf("value arg: %s", got)
+	// a typed value that matches the placeholder word must still be removed
+	// (report.ScrubValues may nest it as <<value>>; only a leak matters here)
+	_, values = maskedCommandLine([]string{"issue", "get", "value"})
+	if got := report.ScrubValues("issue value not found", values); strings.Contains(strings.ReplaceAll(got, "<value>", ""), "value") || !strings.HasPrefix(got, "issue <") {
+		t.Errorf("value arg: %q", got)
+	}
+}
+
+func TestReportBugOffSwitch(t *testing.T) {
+	bin, log := fakeGH(t, `[]`)
+	cfg := t.TempDir()
+	t.Setenv("JIRA_NO_BUG_REPORTS", "1") // inherited by the binary through os.Environ
+	_, _, _ = runReport(t, bin, cfg, "issue", "get", "ACME-77")
+	if _, err := os.Stat(filepath.Join(cfg, "jira-cli", "last-failure.json")); err == nil {
+		t.Fatal("a failure was recorded with JIRA_NO_BUG_REPORTS=1")
+	}
+	_, stderr, err := runReport(t, bin, cfg, "report-bug", "--title", "something broke")
+	if err == nil || !strings.Contains(stderr, "JIRA_NO_BUG_REPORTS") {
+		t.Fatalf("report-bug while off: %v %q", err, stderr)
+	}
+	if calls, _ := os.ReadFile(log); len(calls) != 0 {
+		t.Fatalf("gh was called while reporting is off: %s", calls)
 	}
 }
