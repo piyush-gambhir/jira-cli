@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"runtime/debug"
 	"strings"
 	"time"
 
@@ -117,6 +118,9 @@ Claude Code skill: https://github.com/piyush-gambhir/jira-cli/blob/main/jira/SKI
 		if outputFormat == "" && cfg.Defaults.Output != "" {
 			outFormat, _ = output.ParseFormat(cfg.Defaults.Output)
 			OutputFormat = cfg.Defaults.Output
+		}
+		if cmd.Annotations["no-client"] == "true" {
+			return nil
 		}
 
 		profile, err := resolveProfile(cmd)
@@ -268,7 +272,16 @@ func Execute() {
 			update.RemoveStaleOld(exe)
 		}
 	}
+	defer func() {
+		if r := recover(); r != nil {
+			err := fmt.Errorf("panic: %v\n%s", r, debug.Stack())
+			recordFailure(os.Args[1:], err)
+			fmt.Fprintf(os.Stderr, "jira crashed: %v\nThis is a bug. Report it (details are scrubbed first):\n  jira report-bug --title \"crash: <what you ran>\"\n", r)
+			os.Exit(2)
+		}
+	}()
 	if err := rootCmd.Execute(); err != nil {
+		recordFailure(os.Args[1:], err)
 		statusCode := 0
 		if apiErr, ok := errors.AsType[*client.APIError](err); ok {
 			statusCode = apiErr.StatusCode
@@ -357,6 +370,7 @@ func init() {
 	pf.BoolVar(&noInputFlag, "no-input", false, "Disable all interactive prompts (for CI/agents)")
 	pf.BoolVarP(&quietFlag, "quiet", "q", false, "Suppress informational output")
 
+	rootCmd.AddCommand(newReportBugCmd())
 	rootCmd.AddCommand(newCommandsCmd())
 	rootCmd.AddCommand(newVersionCmd())
 	rootCmd.AddCommand(newUpdateCmd())

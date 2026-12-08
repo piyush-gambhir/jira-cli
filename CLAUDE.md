@@ -15,6 +15,7 @@ Built for humans and coding agents. This file is the canonical reference.
 - **Machine output:** add `-o json` (or `-o yaml`) to any list/get command
 - **Agent safety:** `--read-only` (or `read_only` in the profile) blocks all write commands;
   `--no-input` disables prompts
+- **CLI bugs:** `jira report-bug --title "what broke"` (see "Bug reports from agents")
 
 ## Authentication
 
@@ -192,7 +193,19 @@ Full written reference: `jira/references/commands.md`. API references:
 `jira/references/{issues-api,search-jql-projects-users,agile-adf-conventions}.md`.
 Auth reference: `docs/CREDENTIALS.md`.
 
+## Bug reports from agents
+
+`jira report-bug` (`cmd/report.go`, `internal/report`) files scrubbed GitHub issues labeled
+`agent-report` on piyush-gambhir/jira-cli. `Execute` records every failed command (masked) and panic
+for it; `recordFailure` also strips the user's argument values (project names, JQL, ...) from the
+error text before `report.Scrub` runs. The title flag is `--title` only, because `-t` is the global `--token`. `internal/report` is
+dependency-free and copied verbatim from linear-cli; keep the copies in sync. Never add
+`atlassian.net` to `reportAllowedHosts`: customer sites are `<company>.atlassian.net`. Triage with
+`gh issue list -R piyush-gambhir/jira-cli --label agent-report`.
+
 ## Maintainer note
 
 When you change the CLI (commands, flags, auth, output), update **this file**, `README.md`,
-`jira/SKILL.md`, and `jira/references/commands.md` in the same change. See `CONTRIBUTING.md`.
+`jira/SKILL.md`, `docs/llms.txt`, and `jira/references/commands.md` in the same change. CI runs
+`cli-go/scripts/check-llms.sh`, which fails if a top-level command is missing from `docs/llms.txt`.
+See `CONTRIBUTING.md`.

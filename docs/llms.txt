@@ -48,13 +48,7 @@ cd jira-cli/cli-go
 make install
 ```
 
-### From source
-
-```bash
-git clone https://github.com/piyush-gambhir/jira-cli.git
-cd jira-cli
-make install          # or: ./install.sh   (installs to $GOBIN / $GOPATH/bin)
-```
+`make install` (run in `cli-go/`) installs to `$GOBIN` / `$GOPATH/bin`. Or use the install script, which downloads the latest prebuilt release: `curl -sSfL https://raw.githubusercontent.com/piyush-gambhir/jira-cli/main/install.sh | sh`.
 
 Other Make targets: `make build` (→ `bin/jira`), `make test` (`go test -race ./...`), `make vet`, `make fmt`, `make tidy`, `make clean`.
 
@@ -237,6 +231,11 @@ Show Jira instance metadata (base URL, version, deployment type, build number, s
 jira completion <bash|zsh|fish|powershell>
 ```
 Generate a shell completion script (provided by Cobra). No auth required.
+
+```
+jira report-bug --title <text> [-d <text>] [--dry-run] [--last | --no-last]
+```
+Report a bug in the CLI itself as a scrubbed GitHub issue (see "Reporting bugs" below). No auth required; allowed under `--read-only`. Aliases: `bug`, `report`.
 
 Example:
 ```bash
@@ -711,6 +710,10 @@ Example:
 jira webhook register --url https://example.com/hook --jql "project = ABC" \
   --events jira:issue_created,jira:issue_updated
 ```
+
+## Reporting bugs
+
+`jira report-bug --title "<what broke>" -d "<what you ran, expected, got>"` files a GitHub issue on piyush-gambhir/jira-cli (label `agent-report`) through `gh`, or prints a prefilled link without it. The title flag is `--title` only: `-t` is the global `--token` flag, and the command refuses it. The last failed command (within 15 minutes; `--last` attaches an older one, `--no-last` none) and its error are attached. Everything is scrubbed first: the command keeps only command words and flag names; tokens, emails, URLs, hosts (including your `*.atlassian.net` site), IPs, ids, issue keys and quoted text are removed. The report includes the CLI version, OS and auth method, never your site or account. An open report with the same title gets a comment instead. Limit: 5 a day. `--dry-run` shows the report without filing (`-o json` gives `{"title", "body", "repo"}`). Use it for CLI bugs, not for auth, permission, input or Jira outage errors.
 
 ## Output formats
 
