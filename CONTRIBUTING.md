@@ -3,13 +3,16 @@
 ## Layout
 
 ```
-main.go                 entrypoint (maps APIError -> exit code)
+main.go                 entrypoint (calls cmd.Execute)
 cmd/                    one file per command group (Cobra); noun.go + behavior files
+cmd/root.go             global flags, profile resolution, read-only gate; Execute maps errors to exit codes
+cmd/report.go           report-bug: scrubbed GitHub issues for CLI bugs
 internal/auth/          Authenticator interface + api_token/scoped/oauth2/pat/basic
 internal/config/        Profile/Config types, Load/Save, ResolveAuth (flags>env>config)
 internal/client/        HTTP core (errors, retry/backoff) + resource methods
 internal/adf/           Atlassian Document Format build + extract
 internal/output/        table/json/yaml formatters
+internal/report/        bug-report scrubbing and filing (dependency-free, shared with the sibling CLIs)
 internal/{version,update}/
 jira/references/        verified API reference docs
 docs/CREDENTIALS.md     authentication reference
@@ -45,7 +48,9 @@ Keep `go vet ./...` and `gofmt -l .` clean before committing.
 ## Documentation and agent materials
 
 When you change commands, flags, auth, config, or output, update **`CLAUDE.md`**, **`README.md`**,
-**`jira/SKILL.md`**, and **`jira/references/commands.md`** in the same change. If scope/auth/major
+**`jira/SKILL.md`**, **`docs/llms.txt`**, and **`jira/references/commands.md`** in the same change.
+CI runs `bash scripts/check-llms.sh` (from `cli-go/`), which fails if a top-level command is missing
+from `docs/llms.txt`. If scope/auth/major
 workflows change, update the `jira/SKILL.md` front-matter `description` too.
 
 ## Commits
