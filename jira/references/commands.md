@@ -110,6 +110,31 @@ when stderr is not a terminal, `CI` is set, with `--quiet`/`JIRA_QUIET`, or with
 
 ---
 
+## report-bug (aliases `bug`, `report`)
+
+Report a bug in the CLI itself as a scrubbed, public GitHub issue on piyush-gambhir/jira-cli. Needs no Jira
+login and works under `--read-only`. Files through the GitHub CLI (`gh`) when it is signed in (an open
+report with the same title gets a comment instead), else prints a prefilled new-issue link. At most 5
+reports a day.
+
+| Flag | Description |
+|---|---|
+| `--title` | One line: what broke (required). No `-t`: that is the global `--token` |
+| `-d, --description` | What you ran, what you expected, what happened instead |
+| `--last` | Attach the last failed command even if it is older than 15 minutes |
+| `--no-last` | Do not attach the last failed command |
+| `--dry-run` | Show the report without filing it |
+
+The last failed command is masked (only command words and flag names) and its error is scrubbed of
+the values you typed, tokens, emails, URLs, hosts, IPs, ids, long numbers, issue keys, names and
+quoted text. Turn reporting off with `NO_BUG_REPORTS=1` (all CLIs) or `JIRA_NO_BUG_REPORTS=1`:
+nothing is recorded and `report-bug` refuses to file.
+
+```bash
+jira report-bug --title "issue create ignores --parent" -d "Created a subtask with --parent; it had no parent"
+jira report-bug --title "crash on issue search" --dry-run
+```
+
 ## issue (aliases `issues`, `i`)
 
 ### `jira issue list`

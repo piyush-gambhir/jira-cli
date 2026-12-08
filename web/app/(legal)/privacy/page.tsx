@@ -28,7 +28,8 @@ export default function PrivacyPage() {
           The CLI runs locally on your machine. The maintainer operates{' '}
           <strong>no backend servers</strong> and receives <strong>no data</strong>{' '}
           from your use of the tool. There is no analytics, no telemetry, no
-          tracking, and no advertising.
+          tracking, and no advertising. The one exception is a bug report you (or an agent you run) choose to file with{' '}
+        <code>jira report-bug</code>, described under Network connections.
         </p>
       </section>
 
@@ -41,7 +42,10 @@ export default function PrivacyPage() {
           your home directory (typically{' '}
           <code>~/.config/jira-cli/config.yaml</code>, created with owner-only{' '}
           <code>0600</code> permissions). They are never sent to the maintainer
-          or any third party.
+          or any third party. To support <code>jira report-bug</code>, the CLI also keeps{' '}
+        <code>last-failure.json</code> (the last failed command, values removed and error scrubbed) and{' '}
+        <code>reports.json</code> (when reports were filed, to limit them to five a day) next to its
+        configuration, readable only by you.
         </p>
       </section>
 
@@ -70,8 +74,18 @@ export default function PrivacyPage() {
             your device and Atlassian; tokens are returned to and stored on your
             device.
           </li>
+          <li>
+            <strong>GitHub</strong>, only when you (or an agent you run) use{' '}
+            <code>jira report-bug</code>: it files a bug report as a public issue on{' '}
+            <code>piyush-gambhir/jira-cli</code> through your own GitHub CLI (<code>gh</code>), or prints
+            a link for you to open. The report holds the CLI version, operating system, auth method and the
+            last failed command with every value removed; tokens, emails, URLs, hosts, ids, names and
+            quoted text are scrubbed from the error and from what you write. Preview it with{' '}
+            <code>--dry-run</code>, or turn reporting off with <code>NO_BUG_REPORTS=1</code> or{' '}
+            <code>JIRA_NO_BUG_REPORTS=1</code>.
+          </li>
         </ul>
-        <p>The maintainer is not a party to, and cannot observe, these connections.</p>
+        <p>The maintainer is not a party to, and cannot observe, these connections, except the bug reports you choose to file.</p>
       </section>
 
       <section>

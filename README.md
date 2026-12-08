@@ -107,11 +107,9 @@ The check never runs (no network, no output) when stderr is not a terminal, when
 ## Quick start
 
 ```bash
-# 1. Authenticate — API token is the simplest setup
+# 1. Authenticate — an API token is the simplest setup (prompts for site, email, token)
 jira auth login --type api_token
-#    prefer an API token (no app needed)? — prompts for site, email, token
-jira auth login --type api_token
-#    or non-interactively / in CI (uses API token under the hood):
+#    or non-interactively / in CI (no login needed; uses the API token):
 export JIRA_SITE=https://acme.atlassian.net JIRA_EMAIL=me@acme.com JIRA_TOKEN=xxxx
 
 # 2. Confirm
@@ -164,11 +162,28 @@ to stderr; data goes to stdout, so `jira ... -o json | jq` is always safe. With 
 JSON object on stderr (`{"error": ..., "status_code": ...}`), including usage errors.
 `jira commands resolve -- <arguments>` uses the real parser offline and always returns JSON describing the command, effect, flags, and positional arguments without running it.
 
+## For agents and scripts
+
+- `-o json` / `-o yaml` on every list/get; data on stdout, messages on stderr; errors as
+  `{"error": ..., "status_code": ...}` JSON under `-o json`, exit code 1.
+- `--read-only` (or `read_only: true` in the profile, or `JIRA_READ_ONLY=1`) blocks every write before
+  a request is sent.
+- `--no-input` (or `JIRA_NO_INPUT=1`) never prompts; destructive commands then need `--yes`.
+- `issue create` is duplicate-safe for 10 minutes, so retries don't create a second issue.
+- `jira commands resolve -- <args>` says whether a command line would read or write, without running it.
+- `jira report-bug --title "what broke"` files a scrubbed, public GitHub issue (with the last failed
+  command attached) so agents can report CLI bugs as they hit them. Preview with `--dry-run`; turn it
+  off with `NO_BUG_REPORTS=1` (all CLIs) or `JIRA_NO_BUG_REPORTS=1`.
+- Agent skill: [jira/SKILL.md](jira/SKILL.md). LLM manual: [docs/llms.txt](docs/llms.txt).
+
 ## Documentation
 
 - [CLAUDE.md](CLAUDE.md) — complete command guide and workflows
 - [jira/references/commands.md](jira/references/commands.md) — full command/flag reference
 - [docs/CREDENTIALS.md](docs/CREDENTIALS.md) — all authentication methods, in depth
+- [docs/llms.txt](docs/llms.txt) — machine-readable manual for LLMs and agents
+- [jira/SKILL.md](jira/SKILL.md) — agent skill
+- [SECURITY.md](SECURITY.md) — reporting vulnerabilities, how credentials are stored
 - API references: [issues](jira/references/issues-api.md),
   [search/JQL/projects/users](jira/references/search-jql-projects-users.md),
   [agile/ADF/conventions](jira/references/agile-adf-conventions.md)

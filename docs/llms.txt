@@ -48,13 +48,7 @@ cd jira-cli/cli-go
 make install
 ```
 
-### From source
-
-```bash
-git clone https://github.com/piyush-gambhir/jira-cli.git
-cd jira-cli
-make install          # or: ./install.sh   (installs to $GOBIN / $GOPATH/bin)
-```
+`make install` (run in `cli-go/`) installs to `$GOBIN` / `$GOPATH/bin`. Or use the install script, which downloads the latest prebuilt release: `curl -sSfL https://raw.githubusercontent.com/piyush-gambhir/jira-cli/main/install.sh | sh`.
 
 Other Make targets: `make build` (→ `bin/jira`), `make test` (`go test -race ./...`), `make vet`, `make fmt`, `make tidy`, `make clean`.
 
@@ -168,6 +162,7 @@ All optional. Useful for CI/agents (no `auth login` needed if `JIRA_SITE` + cred
 - `JIRA_NO_INPUT`, disable interactive prompts (bool; same as `--no-input`)
 - `JIRA_QUIET`, suppress informational output (bool; same as `--quiet`)
 - `JIRA_NO_UPDATE_NOTIFIER` (or `NO_UPDATE_NOTIFIER`), any non-empty value turns off the background update check and notice; `CI` set to any non-empty value does the same
+- `JIRA_NO_BUG_REPORTS` (or `NO_BUG_REPORTS`), turns off `report-bug` and the recording of failed commands
 
 Booleans accept any value Go's `strconv.ParseBool` understands (`1`/`0`, `true`/`false`, `t`/`f`, etc.); `JIRA_NO_INPUT`/`JIRA_QUIET` are enabled only by `1` or `true` (any case), an explicit `--quiet=false` overrides `JIRA_QUIET`, and `JIRA_NO_INPUT` cannot be overridden by a flag.
 
@@ -237,6 +232,11 @@ Show Jira instance metadata (base URL, version, deployment type, build number, s
 jira completion <bash|zsh|fish|powershell>
 ```
 Generate a shell completion script (provided by Cobra). No auth required.
+
+```
+jira report-bug --title <text> [-d <text>] [--dry-run] [--last | --no-last]
+```
+Report a bug in the CLI itself as a scrubbed GitHub issue (see "Reporting bugs" below). No auth required; allowed under `--read-only`. Aliases: `bug`, `report`.
 
 Example:
 ```bash
@@ -711,6 +711,12 @@ Example:
 jira webhook register --url https://example.com/hook --jql "project = ABC" \
   --events jira:issue_created,jira:issue_updated
 ```
+
+## Reporting bugs
+
+`jira report-bug --title "<what broke>" -d "<what you ran, expected, got>"` files a GitHub issue on piyush-gambhir/jira-cli (label `agent-report`) through `gh`, or prints a prefilled link without it. The title flag is `--title` only: `-t` is the global `--token` flag, and the command refuses it. The last failed command (within 15 minutes; `--last` attaches an older one, `--no-last` none) and its error are attached. Everything is scrubbed first: the command keeps only command words and flag names; the values typed on it are also removed from the error, as are tokens, emails, URLs, hosts (including your `*.atlassian.net` site), IPs, ids, numbers of 6+ digits, issue keys, names after words like "project" or "board", bracketed and quoted text, and non-English words. The report includes the CLI version, OS and auth method, never your site or account. Reports are public: keep names and ids out of the title and description. An open report with the same title gets a comment instead. Limit: 5 a day. `--dry-run` shows the report without filing (`-o json` gives `{"title", "body", "repo"}`). Use it for CLI bugs, not for auth, permission, input or Jira outage errors.
+
+Turn reporting off with `NO_BUG_REPORTS=1` (every CLI that has report-bug) or `JIRA_NO_BUG_REPORTS=1`: no failure is recorded and `report-bug` refuses to file.
 
 ## Output formats
 
