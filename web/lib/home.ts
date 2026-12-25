@@ -3,7 +3,7 @@ import { siteMetadataDescription } from './site';
 /** The words on the home page. */
 export const home = {
   lede:
-    'Your agent can search, create and move issues for you, on Jira Cloud or your own server. You stay in the conversation and out of the browser tab.',
+    'Your agent can search, create and move issues, on Jira Cloud or your own server. You never have to leave the conversation.',
   installNote: 'This gets the latest release and puts it on your machine.',
   structuredDescription: siteMetadataDescription,
   keywords: [
