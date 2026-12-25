@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "label": "Find my open work",
+      "command": "jira issue list --mine",
+      "output": "JQL: assignee = currentUser() ORDER BY updated DESC\nKEY       TYPE   STATUS       PRIORITY  ASSIGNEE   SUMMARY\nSHOP-412  Bug    In Progress  High      Maya Chen  Checkout fails when a coupon expires\nSHOP-408  Story  In Review    Medium    Maya Chen  Show delivery estimate in cart\nSHOP-401  Task   To Do        Medium    Maya Chen  Rotate payment webhook secret\nSHOP-397  Bug    To Do        Low       Maya Chen  Order email shows the wrong time zone"
+    },
+    {
+      "label": "See what is in the sprint",
+      "command": "jira sprint issues 31",
+      "output": "KEY       TYPE   STATUS       PRIORITY  ASSIGNEE   SUMMARY\nSHOP-412  Bug    In Progress  High      Maya Chen  Checkout fails when a coupon expires\nSHOP-408  Story  In Review    Medium    Maya Chen  Show delivery estimate in cart\nSHOP-405  Story  To Do        High      Leo Park   Save cart across devices\nSHOP-399  Task   Done         Medium    Ana Ruiz   Index orders by customer"
+    },
+    {
+      "label": "Create an issue",
+      "command": "jira issue create -p SHOP --type Bug --summary \"Cart total is off by one cent\"",
+      "output": "Created SHOP-413\nKEY       ID     URL\nSHOP-413  10413  https://example.atlassian.net/rest/api/3/issue/10413"
+    },
+    {
+      "label": "Move an issue along",
+      "command": "jira issue transition SHOP-412 \"In Review\"",
+      "output": "Transitioned SHOP-412 via \"Send to review\" -> In Review"
+    }
+  ],
+  "formats": {
+    "command": "jira sprint list --board 12",
+    "table": "ID  NAME       STATE   START                     END                       GOAL\n31  Sprint 31  active  2026-12-14T09:00:00.000Z  2026-12-28T09:00:00.000Z  Faster checkout",
+    "json": "[\n  {\n    \"id\": 31,\n    \"name\": \"Sprint 31\",\n    \"state\": \"active\",\n    \"startDate\": \"2026-12-14T09:00:00.000Z\",\n    \"endDate\": \"2026-12-28T09:00:00.000Z\",\n    \"goal\": \"Faster checkout\"\n  }\n]",
+    "yaml": "- id: 31\n  name: Sprint 31\n  state: active\n  startDate: \"2026-12-14T09:00:00.000Z\"\n  endDate: \"2026-12-28T09:00:00.000Z\"\n  goal: Faster checkout"
+  },
+  "refused": {
+    "command": "jira --read-only issue delete SHOP-412",
+    "output": "Error: command 'jira issue delete' is blocked in read-only mode; remove read_only from the profile or disable the read-only environment setting to permit writes"
+  }
+}
