@@ -1,34 +1,62 @@
 {
-  "tasks": [
-    {
-      "label": "Find my open work",
-      "command": "jira issue list --mine",
-      "output": "JQL: assignee = currentUser() ORDER BY updated DESC\nKEY       TYPE   STATUS       PRIORITY  ASSIGNEE   SUMMARY\nSHOP-412  Bug    In Progress  High      Maya Chen  Checkout fails when a coupon expires\nSHOP-408  Story  In Review    Medium    Maya Chen  Show delivery estimate in cart\nSHOP-401  Task   To Do        Medium    Maya Chen  Rotate payment webhook secret\nSHOP-397  Bug    To Do        Low       Maya Chen  Order email shows the wrong time zone"
-    },
-    {
-      "label": "See what is in the sprint",
-      "command": "jira sprint issues 31",
-      "output": "KEY       TYPE   STATUS       PRIORITY  ASSIGNEE   SUMMARY\nSHOP-412  Bug    In Progress  High      Maya Chen  Checkout fails when a coupon expires\nSHOP-408  Story  In Review    Medium    Maya Chen  Show delivery estimate in cart\nSHOP-405  Story  To Do        High      Leo Park   Save cart across devices\nSHOP-399  Task   Done         Medium    Ana Ruiz   Index orders by customer"
-    },
-    {
-      "label": "Create an issue",
-      "command": "jira issue create -p SHOP --type Bug --summary \"Cart total is off by one cent\"",
-      "output": "Created SHOP-413\nKEY       ID     URL\nSHOP-413  10413  https://example.atlassian.net/rest/api/3/issue/10413"
-    },
-    {
-      "label": "Move an issue along",
-      "command": "jira issue transition SHOP-412 \"In Review\"",
-      "output": "Transitioned SHOP-412 via \"Send to review\" -> In Review"
-    }
-  ],
-  "formats": {
-    "command": "jira sprint list --board 12",
-    "table": "ID  NAME       STATE   START                     END                       GOAL\n31  Sprint 31  active  2026-12-14T09:00:00.000Z  2026-12-28T09:00:00.000Z  Faster checkout",
-    "json": "[\n  {\n    \"id\": 31,\n    \"name\": \"Sprint 31\",\n    \"state\": \"active\",\n    \"startDate\": \"2026-12-14T09:00:00.000Z\",\n    \"endDate\": \"2026-12-28T09:00:00.000Z\",\n    \"goal\": \"Faster checkout\"\n  }\n]",
-    "yaml": "- id: 31\n  name: Sprint 31\n  state: active\n  startDate: \"2026-12-14T09:00:00.000Z\"\n  endDate: \"2026-12-28T09:00:00.000Z\"\n  goal: Faster checkout"
-  },
   "refused": {
     "command": "jira --read-only issue delete SHOP-412",
     "output": "Error: command 'jira issue delete' is blocked in read-only mode; remove read_only from the profile or disable the read-only environment setting to permit writes"
+  },
+  "sessions": [
+    {
+      "ask": "What’s still open in this sprint?",
+      "steps": [
+        {
+          "command": "jira sprint list --board 12 --state active -o json | jq -c '.[] | {id, name, goal}'",
+          "output": "{\"id\":31,\"name\":\"Sprint 31\",\"goal\":\"Faster checkout\"}"
+        },
+        {
+          "command": "jira sprint issues 31 -o json | jq -c '.[] | [.key, .fields.status.name, .fields.summary]'",
+          "output": "[\"SHOP-412\",\"In Progress\",\"Checkout fails when a coupon expires\"]\n[\"SHOP-408\",\"In Review\",\"Show delivery estimate in cart\"]\n[\"SHOP-405\",\"To Do\",\"Save cart across devices\"]\n[\"SHOP-399\",\"Done\",\"Index orders by customer\"]"
+        }
+      ],
+      "answer": "Three of the four issues. SHOP-412, the coupon bug, is being worked on, SHOP-408 is in review, and nobody has started SHOP-405."
+    },
+    {
+      "ask": "File a bug: the cart total is a cent off",
+      "steps": [
+        {
+          "command": "jira issue create -p SHOP --type Bug --summary \"Cart total is off by one cent\" -o json",
+          "output": "Created SHOP-413\n{\n  \"id\": \"10413\",\n  \"key\": \"SHOP-413\",\n  \"self\": \"https://example.atlassian.net/rest/api/3/issue/10413\",\n  \"fields\": {}\n}"
+        }
+      ],
+      "answer": "Filed as SHOP-413. If I run that again by mistake, you won’t get a second copy."
+    },
+    {
+      "ask": "My coupon fix is ready for review",
+      "steps": [
+        {
+          "command": "jira issue list --mine -o json | jq -c '.[] | [.key, .fields.summary]'",
+          "output": "JQL: assignee = currentUser() ORDER BY updated DESC\n[\"SHOP-412\",\"Checkout fails when a coupon expires\"]\n[\"SHOP-408\",\"Show delivery estimate in cart\"]\n[\"SHOP-401\",\"Rotate payment webhook secret\"]\n[\"SHOP-397\",\"Order email shows the wrong time zone\"]"
+        },
+        {
+          "command": "jira issue transition SHOP-412 \"In Review\"",
+          "output": "Transitioned SHOP-412 via \"Send to review\" -> In Review"
+        }
+      ],
+      "answer": "SHOP-412 is now in review."
+    }
+  ],
+  "resolve": {
+    "command": "jira commands resolve -- issue delete SHOP-412 | jq -c '{command, effect}'",
+    "output": "{\"command\":\"jira issue delete\",\"effect\":\"remote_write\"}"
+  },
+  "error": {
+    "command": "jira issue get SHOP-999 -o json",
+    "output": "{\"error\":\"jira API error (status 404): Issue does not exist or you do not have permission to see it.\",\"status_code\":404}"
+  },
+  "noinput": {
+    "command": "jira --no-input issue delete SHOP-412",
+    "output": "Error: refusing to delete SHOP-412 without --yes (or run interactively)"
+  },
+  "hand": {
+    "command": "jira issue list --mine",
+    "output": "JQL: assignee = currentUser() ORDER BY updated DESC\nKEY       TYPE   STATUS       PRIORITY  ASSIGNEE   SUMMARY\nSHOP-412  Bug    In Progress  High      Maya Chen  Checkout fails when a coupon expires\nSHOP-408  Story  In Review    Medium    Maya Chen  Show delivery estimate in cart\nSHOP-401  Task   To Do        Medium    Maya Chen  Rotate payment webhook secret\nSHOP-397  Bug    To Do        Low       Maya Chen  Order email shows the wrong time zone"
   }
 }
