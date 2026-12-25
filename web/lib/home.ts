@@ -3,8 +3,7 @@ import { siteMetadataDescription } from './site';
 /** The words on the home page. */
 export const home = {
   lede:
-    'Search, create and move issues without opening a browser tab. Works with Jira Cloud, Server and Data Center.',
-  platforms: 'For macOS and Linux.',
+    'Your agent can search, create and move issues for you, on Jira Cloud or your own server. You stay in the conversation and out of the browser tab.',
   installNote: 'This gets the latest release and puts it on your machine.',
   structuredDescription: siteMetadataDescription,
   keywords: [
@@ -15,7 +14,16 @@ export const home = {
     'terminal automation',
     'jira automation',
   ],
-  coversIntro: 'The parts of Jira you touch every day, and most of the ones you don’t.',
+  agent: {
+    service: 'Jira',
+    skillPath: 'jira/SKILL.md',
+    skillCommand: 'npx skills add piyush-gambhir/jira-cli@jira',
+    loginCommand: 'jira auth login --type api_token',
+    checkCommand: 'jira status -o json',
+    resolveCommand: 'jira commands resolve -- issue delete SHOP-412',
+    envPrefix: 'JIRA',
+  },
+  coversIntro: 'What an agent needs for everyday Jira work, and most of the rest.',
   areas: [
     {
       title: 'Issues',
