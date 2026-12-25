@@ -229,7 +229,7 @@ func isClientlessCommand(cmd *cobra.Command) bool {
 		top = top.Parent()
 	}
 	switch name := top.Name(); name {
-	case "update", "version", "completion", "help":
+	case "update", "version", "completion", "help", "commands":
 		return true
 	default:
 		return strings.HasPrefix(name, "__complete")
@@ -252,6 +252,10 @@ func startBackgroundUpdateCheck() {
 	updateResult, updateChecker = ch, checker
 	if latest, ok := checker.Cached(); ok {
 		ch <- latest
+		return
+	}
+	if err := checker.RecordAttempt(); err != nil {
+		updateResult = nil
 		return
 	}
 	go func() {
