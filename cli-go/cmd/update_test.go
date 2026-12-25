@@ -532,3 +532,34 @@ func TestUpdateFailsClosedOnAnUnreadableConfig(t *testing.T) {
 		t.Fatalf("binary = %q, downloads = %d; want nothing installed", data, e.dlHits.Load())
 	}
 }
+
+func TestUpdateNoticeSkipsUnwritableConfigDir(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
+		t.Skip("needs POSIX permissions and a non-root user")
+	}
+	e := newUpdateEnv(t, "0.1.11")
+	updateNoticeWait = updateNoticeGrace
+	releaseAfter(t, "0.1.11", updateNoticeGrace+500*time.Millisecond, nil)
+	if err := os.MkdirAll(e.cfgDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(e.cfgDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(e.cfgDir, 0o755) })
+
+	start := time.Now()
+	_, _, err := e.run("auth", "list")
+	elapsed := time.Since(start)
+	time.Sleep(25 * time.Millisecond)
+	t.Logf("unwritable config dir: elapsed=%v hits=%d err=%v", elapsed, e.latestHits.Load(), err)
+	if err != nil {
+		t.Fatalf("command failed: %v", err)
+	}
+	if e.latestHits.Load() != 0 {
+		t.Fatalf("expected 0 GitHub requests when cache cannot be written, got %d", e.latestHits.Load())
+	}
+	if elapsed > 300*time.Millisecond {
+		t.Fatalf("expected fast exit when cache cannot be written, took %v", elapsed)
+	}
+}
