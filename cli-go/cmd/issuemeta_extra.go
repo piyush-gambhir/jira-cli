@@ -112,6 +112,13 @@ Examples:
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			projectKey := args[0]
+			if issueType != "" && isNumericID(issueType) {
+				fields, err := jiraClient.CreateMetaFields(projectKey, issueType)
+				if err != nil {
+					return err
+				}
+				return render(issueMetaFieldRows(fields), issueMetaFieldTable())
+			}
 			types, err := jiraClient.CreateMetaIssueTypes(projectKey)
 			if err != nil {
 				return err
@@ -132,6 +139,18 @@ Examples:
 	}
 	cmd.Flags().StringVar(&issueType, "type", "", "Issue type id or name; show its create-screen fields")
 	return cmd
+}
+
+func isNumericID(s string) bool {
+	if s == "" {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 func issueMetaResolveType(types []client.IssueType, ref string) (string, error) {
