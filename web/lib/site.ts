@@ -2,9 +2,9 @@ export const site = {
   name: 'Jira CLI',
   binary: 'jira',
   repo: 'piyush-gambhir/jira-cli',
-  tagline: 'Jira from your terminal',
+  tagline: 'Give your agent Jira',
   description:
-    'A fast, scriptable CLI over the Jira REST API. Manage issues, JQL search, transitions, comments, boards, and sprints, built for humans and coding agents alike.',
+    'A fast, scriptable CLI over the Jira REST API. Manage issues, JQL search, transitions, comments, boards, and sprints, built for coding agents first.',
   accent: 'oklch(0.72 0.13 235)',
   accentHex: '#3fb1ea',
   installCommand:
