@@ -6,7 +6,6 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (
     <DocsLayout
       tree={source.getPageTree()}
-      containerProps={{ className: 'jira-docs-shell' }}
       {...baseOptions()}
     >
       {children}

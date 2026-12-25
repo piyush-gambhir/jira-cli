@@ -25,15 +25,14 @@ export default function DefaultSearchDialog(props: SharedProps) {
 
   return (
     <SearchDialog search={search} onSearchChange={setSearch} isLoading={query.isLoading} {...props}>
-      <SearchDialogOverlay className="jira-search-overlay" />
-      <SearchDialogContent className="jira-search-dialog">
-        <SearchDialogHeader className="jira-search-header">
-          <SearchDialogIcon className="jira-search-icon" />
-          <SearchDialogInput className="jira-search-input" />
-          <SearchDialogClose className="jira-search-close" />
+      <SearchDialogOverlay />
+      <SearchDialogContent>
+        <SearchDialogHeader>
+          <SearchDialogIcon />
+          <SearchDialogInput />
+          <SearchDialogClose />
         </SearchDialogHeader>
         <SearchDialogList
-          className="jira-search-results"
           items={query.data !== 'empty' ? query.data : null}
         />
       </SearchDialogContent>
