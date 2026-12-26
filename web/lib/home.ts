@@ -22,6 +22,8 @@ export const home = {
     checkCommand: 'jira status -o json',
     resolveCommand: 'jira commands resolve -- issue delete SHOP-412',
     envPrefix: 'JIRA',
+    reads: ['issue list', 'sprint list'],
+    writes: ['issue create', 'issue transition'],
   },
   coversIntro: 'What an agent needs for everyday Jira work, and most of the rest.',
   areas: [
