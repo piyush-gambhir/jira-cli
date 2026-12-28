@@ -285,6 +285,31 @@ figure.shiki > div:first-child:has(button) + div {
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
+
+  #nd-subnav > a {
+    min-height: 2.75rem;
+  }
+
+  /* The icon stays small. Only the area that takes the tap grows. */
+  .group\/heading > button,
+  aside[data-state] :is(button, a)[aria-label] {
+    position: relative;
+  }
+
+  .group\/heading > button::after,
+  aside[data-state] :is(button, a)[aria-label]::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 1.375rem);
+  }
+
+  #nd-docs-layout:has([data-toc-popover-trigger]) {
+    --fd-toc-popover-height: 2.75rem;
+  }
+
+  [data-toc-popover-trigger] {
+    height: 2.75rem;
+  }
 }
 
 /* The hero. Anything in it wears the field's colours. */

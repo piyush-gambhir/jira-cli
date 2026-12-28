@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import type { Viewport } from 'next';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { CardFan } from '@/components/card-fan';
@@ -17,6 +18,10 @@ import { home } from '@/lib/home';
 import { siteUrl } from '@/lib/shared';
 import { site } from '@/lib/site';
 import { getOtherSuiteProjects } from '@/lib/suite';
+import { fieldColor } from '@/lib/theme-color';
+
+/** The page opens on the hero, so the browser's bar starts in its colour. */
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: fieldColor };
 
 const repo = `https://github.com/${site.repo}`;
 const skill = `${repo}/blob/main/${home.agent.skillPath}`;

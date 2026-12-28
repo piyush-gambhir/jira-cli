@@ -7,6 +7,7 @@ import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { GithubIcon } from '@/components/github-icon';
 import { ProductIcon } from '@/components/product-icon';
 import { site } from '@/lib/site';
+import { fieldColor, themeColor } from '@/lib/theme-color';
 import { cn } from '@/lib/utils';
 
 const link =
@@ -34,6 +35,13 @@ export function SiteHeader({
       window.removeEventListener('resize', check);
     };
   }, [overField]);
+
+  // The browser's own bar goes with ours.
+  useEffect(() => {
+    if (!overField) return;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+      meta.setAttribute('content', onField ? fieldColor : themeColor.dark);
+  }, [overField, onField]);
 
   return (
     <header
