@@ -1,7 +1,18 @@
+import { Bug, GitPullRequest, ListChecks } from 'lucide-react';
 import { siteMetadataDescription } from './site';
 
 /** The words on the home page. */
 export const home = {
+  heading: 'Run your sprint from the terminal',
+  intro:
+    'Search, file and move Jira issues yourself, or hand the work to your coding agent.',
+  /** Tabs of the demo, in the order of the sessions in demo.json. */
+  examples: [
+    { title: 'Sprint', icon: ListChecks },
+    { title: 'File bug', icon: Bug },
+    { title: 'Review', icon: GitPullRequest },
+  ],
+  /** The social card's description. */
   lede:
     'Your agent can search, create and move issues, on Jira Cloud or your own server. You never have to leave the conversation.',
   installNote: 'This gets the latest release and puts it on your machine.',
@@ -24,6 +35,10 @@ export const home = {
     envPrefix: 'JIRA',
     reads: ['issue list', 'sprint list'],
     writes: ['issue create', 'issue transition'],
+  },
+  cards: {
+    title: 'Every card is one command',
+    body: 'Pick one to copy the command behind it.',
   },
   coversIntro: 'What an agent needs for everyday Jira work, and most of the rest.',
   areas: [
@@ -53,16 +68,9 @@ export const home = {
       href: '/docs/compatibility',
     },
   ],
-  steps: [
-    {
-      title: 'Sign in',
-      body: 'Use an API token, OAuth, a personal access token, or a username and password.',
-      command: 'jira auth login --type api_token',
-    },
-    {
-      title: 'Try it',
-      body: 'List the issues assigned to you.',
-      command: 'jira issue list --mine',
-    },
-  ],
+  signIn: {
+    title: 'Sign in',
+    body: 'Use an API token, OAuth, a personal access token, or a username and password.',
+    command: 'jira auth login --type api_token',
+  },
 };
